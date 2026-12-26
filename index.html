@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0845: Guard Memory</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="hud">
+      <div class="hud-left">
+        <span class="title-code">G0845</span>
+        <span class="title-name">GUARD MEMORY</span>
+        <span class="badge" id="phase-badge">PHASE 1</span>
+      </div>
+      <div class="hud-center" id="status-strip">
+        <span class="stat">TIME <strong id="hud-time">00.0s</strong></span>
+        <span class="stat">SPOTTED <strong id="hud-spotted">0</strong></span>
+        <span class="stat">GUARDS <strong id="hud-guards">PATROL</strong></span>
+      </div>
+      <div class="hud-right">
+        <span class="hint"><kbd>WASD</kbd> Move</span>
+        <span class="hint"><kbd>SHIFT</kbd> Sneak</span>
+        <span class="hint"><kbd>R</kbd> Restart</span>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="game" width="960" height="540" aria-label="G0845: Guard Memory stealth game canvas"></canvas>
+
+      <div class="overlay" id="overlay-start">
+        <div class="panel">
+          <p class="eyebrow">SINGLE-SCREEN 2D STEALTH</p>
+          <h1>G0845: <span>Guard Memory</span></h1>
+          <p class="desc">
+            Reach the <strong>EXIT</strong> without being caught. Guards patrol, detect you on sight,
+            remember your last known position, investigate, search nearby, and return to patrol.
+          </p>
+          <div class="legend">
+            <span><i class="dot dot-patrol"></i> Patrol</span>
+            <span><i class="dot dot-alert"></i> Alert / Chase</span>
+            <span><i class="dot dot-investigate"></i> Investigate LKP</span>
+            <span><i class="dot dot-search"></i> Search Nearby</span>
+            <span><i class="dot dot-return"></i> Return</span>
+          </div>
+          <button id="btn-start" type="button">PLAY</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="overlay-end">
+        <div class="panel">
+          <p class="eyebrow" id="end-eyebrow">STATUS</p>
+          <h2 id="end-title">CAUGHT</h2>
+          <p class="desc" id="end-desc"></p>
+          <div class="summary">
+            <div><span>TIME</span><strong id="end-time">00.0s</strong></div>
+            <div><span>SPOTTED</span><strong id="end-spotted">0</strong></div>
+          </div>
+          <button id="btn-restart" type="button">PLAY AGAIN</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
